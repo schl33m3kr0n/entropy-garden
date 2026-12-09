@@ -269,8 +269,9 @@ const EYE_PRONUNCIATIONS = [
     [/\bminikit\b/gi, 'mih nee kiht'],
     [/★★★★☆/g, 'four out of five stars'],
     [/\b20\/20\b/g, 'twenty twenty'],
-    // Long A / long O chant (not letter-names)
-    [/\bay,\s*oh,\s*ay,\s*oh,\s*ay,\s*oh,\s*ay,\s*oh\b/gi, 'aye, owe, aye, owe, aye, owe, aye, owe'],
+    // Long A / long O chant (not letter-names; 'aye' reads as 'eye' in espeak, 'ey' reads as long A)
+    [/\bay,\s*oh,\s*ay,\s*oh,\s*ay,\s*oh,\s*ay,\s*oh\b/gi, 'ey, owe, ey, owe, ey, owe, ey, owe'],
+    [/\baye\b/gi, 'ey'],
     [/\bpanopticon\b/gi, 'pan op tih con'],
     [/\bfrutiger\s+aero\b/gi, 'froo tih gur air oh'],
     [/\bfrutiger\b/gi, 'froo tih gur'],
