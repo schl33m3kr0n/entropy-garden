@@ -424,7 +424,7 @@
       "the void: we don't have insurance",
       "the void: we lost our dignity a long time ago",
       "the void: that won’t be necessary",
-      "the void: brought you in part by a padded room",
+      "the void: brought to you in part by a padded room",
       "the void: the damage is irreversible",
       "the void: insurance expects a claim every other week",
       "the void: anciently fashioned, to say the least",
@@ -1357,6 +1357,18 @@
       }
     }
 
+    let voidWelcomeBag = [];
+    let returnDenyBag = [];
+
+    function shuffleVoidCopy(list) {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function nextVoidWelcome() {
       if (activeWelcomeSequence) {
         const line = activeWelcomeSequence.lines[activeWelcomeSequence.index++];
@@ -1365,15 +1377,21 @@
         }
         return line;
       }
-      const choices = [
-        ...VOID_WELCOMES.map((text) => ({ kind: 'line', text })),
-        ...VOID_WELCOME_SEQUENCES.map((lines) => ({ kind: 'seq', lines })),
-      ];
-      let pick = choices[Math.floor(Math.random() * choices.length)];
-      let guard = 0;
-      while (pick.kind === 'line' && pick.text === lastVoidComment && guard++ < 8) {
-        pick = choices[Math.floor(Math.random() * choices.length)];
+      if (!voidWelcomeBag.length) {
+        const choices = [
+          ...VOID_WELCOMES.map((text) => ({ kind: 'line', text })),
+          ...VOID_WELCOME_SEQUENCES.map((lines) => ({ kind: 'seq', lines })),
+        ];
+        if (!choices.length) return '';
+        voidWelcomeBag = shuffleVoidCopy(choices);
+        const top = voidWelcomeBag[voidWelcomeBag.length - 1];
+        if (voidWelcomeBag.length > 1 && top.kind === 'line' && top.text === lastVoidComment) {
+          const swapIdx = Math.floor(Math.random() * (voidWelcomeBag.length - 1));
+          const lastIdx = voidWelcomeBag.length - 1;
+          [voidWelcomeBag[swapIdx], voidWelcomeBag[lastIdx]] = [voidWelcomeBag[lastIdx], voidWelcomeBag[swapIdx]];
+        }
       }
+      const pick = voidWelcomeBag.pop();
       if (pick.kind === 'seq') {
         activeWelcomeSequence = { lines: pick.lines, index: 1 };
         return pick.lines[0];
@@ -1419,16 +1437,21 @@
         }
         return line;
       }
-      // Sequence starts share the pick pool with one-off denials.
-      const choices = [
-        ...RETURN_DENY_RANDOM.map((text) => ({ kind: 'line', text })),
-        ...RETURN_DENY_SEQUENCES.map((lines) => ({ kind: 'seq', lines })),
-      ];
-      let pick = choices[Math.floor(Math.random() * choices.length)];
-      let guard = 0;
-      while (pick.kind === 'line' && pick.text === lastRandomDeny && guard++ < 8) {
-        pick = choices[Math.floor(Math.random() * choices.length)];
+      if (!returnDenyBag.length) {
+        const choices = [
+          ...RETURN_DENY_RANDOM.map((text) => ({ kind: 'line', text })),
+          ...RETURN_DENY_SEQUENCES.map((lines) => ({ kind: 'seq', lines })),
+        ];
+        if (!choices.length) return '';
+        returnDenyBag = shuffleVoidCopy(choices);
+        const top = returnDenyBag[returnDenyBag.length - 1];
+        if (returnDenyBag.length > 1 && top.kind === 'line' && top.text === lastRandomDeny) {
+          const swapIdx = Math.floor(Math.random() * (returnDenyBag.length - 1));
+          const lastIdx = returnDenyBag.length - 1;
+          [returnDenyBag[swapIdx], returnDenyBag[lastIdx]] = [returnDenyBag[lastIdx], returnDenyBag[swapIdx]];
+        }
       }
+      const pick = returnDenyBag.pop();
       if (pick.kind === 'seq') {
         activeDenySequence = { lines: pick.lines, index: 1 };
         return pick.lines[0];
