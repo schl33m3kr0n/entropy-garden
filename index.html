@@ -70,7 +70,23 @@
         html.eg-booting #init-partner-splash[hidden] {
             display: none !important;
         }
+        html.eg-skip-intro #init-screen,
+        html.eg-skip-intro #loader {
+            display: none !important;
+        }
     </style>
+    <script>
+        (function () {
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var fromExhibit = /\/pages\/[^/]+\.html$/i.test(document.referrer || '');
+                if (params.get('skip-intro') === '1' || fromExhibit) {
+                    document.documentElement.classList.add('eg-skip-intro');
+                    window.__egSkipIntro = true;
+                }
+            } catch (e) {}
+        })();
+    </script>
 
     <!-- Parallel partials (avoid @import FOUC / serial CSS waterfall) -->
     <link rel="stylesheet" href="css/tokens.css" data-eg-css>

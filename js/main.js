@@ -165,12 +165,14 @@ function playInitPartnerSplash(onComplete) {
     }, INIT_PARTNER_SPLASH_MS - INIT_PARTNER_ANIM_MS);
 }
 
-function beginGardenExperience() {
+function beginGardenExperience({ skipLoader = false } = {}) {
     try {
         stopGardenBirdsAmbience();
         prefetchGardenBirdsAmbience();
         // Show loader before audio decode / BGM load (those can block the main thread).
-        document.body.classList.add('garden-loading');
+        if (!skipLoader) {
+            document.body.classList.add('garden-loading');
+        }
         document.body.classList.remove('garden-ready');
 
         const term = document.getElementById('terminal-container');
@@ -179,6 +181,10 @@ function beginGardenExperience() {
 
         const initScreen = document.getElementById('init-screen');
         if (initScreen) initScreen.style.display = 'none';
+        if (skipLoader) {
+            const loader = document.getElementById('loader');
+            if (loader) loader.style.display = 'none';
+        }
         canvas?.classList.remove('matrix-visible');
         setGardenHasStarted(true);
         updatePanopticonVisibility();
@@ -208,7 +214,17 @@ function beginGardenExperience() {
             new Promise((resolve) => setTimeout(resolve, LOADER_BOOT_MAX_MS)),
         ]);
 
-        startLoader();
+        if (skipLoader) {
+            Promise.race([
+                matrixBoot,
+                new Promise((resolve) => setTimeout(resolve, 600)),
+            ]).then(() => {
+                document.documentElement.classList.remove('eg-skip-intro');
+                revealGardenUI();
+            });
+        } else {
+            startLoader();
+        }
 
         registerServiceWorkerAfterInit();
 
@@ -251,6 +267,19 @@ function bindInitButton() {
 }
 
 bindInitButton();
+
+if (window.__egSkipIntro) {
+    try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('skip-intro')) {
+            url.searchParams.delete('skip-intro');
+            window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        }
+    } catch {
+        /* ignore */
+    }
+    beginGardenExperience({ skipLoader: true });
+}
 
 // ==========================================
 // ENTROPY GARDEN - v24.0 ENGINE
