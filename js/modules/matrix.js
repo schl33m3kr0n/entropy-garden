@@ -235,17 +235,17 @@ function ensureClockHandImages() {
         img.onerror = () => { clockHandImages[key] = null; };
         img.src = src;
     };
-    load('sun', 'assets/icons/sun.svg');
-    load('moon', 'assets/icons/moon.svg?v=crescent-2');
-    load('star', 'assets/icons/star.svg');
+    load('sun', 'assets/icons/sun.svg?v=square-1');
+    load('moon', 'assets/icons/moon.svg?v=square-1');
+    load('star', 'assets/icons/star.svg?v=square-1');
 }
 
-function getClockScratch(size) {
-    const s = Math.max(8, Math.ceil(size));
-    if (!clockScratch || clockScratch.width !== s) {
+function getClockScratch(pixelSize) {
+    const px = Math.max(8, Math.ceil(pixelSize));
+    if (!clockScratch || clockScratch.width !== px || clockScratch.height !== px) {
         clockScratch = document.createElement('canvas');
-        clockScratch.width = s;
-        clockScratch.height = s;
+        clockScratch.width = px;
+        clockScratch.height = px;
     }
     return clockScratch;
 }
@@ -273,9 +273,10 @@ function drawClockHandSymbol(img, angleDeg, radius, size, cx, cy) {
     const x = cx + Math.cos(rad) * radius;
     const y = cy + Math.sin(rad) * radius;
     const s = Math.max(8, size);
-    const scratch = getClockScratch(s);
+    const dpr = Math.max(1, canvasDpr || 1);
+    const scratch = getClockScratch(s * dpr);
     const sctx = scratch.getContext('2d');
-    sctx.setTransform(1, 0, 0, 1, 0, 0);
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sctx.globalCompositeOperation = 'source-over';
     sctx.clearRect(0, 0, s, s);
     sctx.drawImage(img, 0, 0, s, s);

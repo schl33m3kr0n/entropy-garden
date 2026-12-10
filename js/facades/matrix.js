@@ -1,4 +1,4 @@
-import { matrixLoader } from '../loaders/matrix.js?v=caesar-scroll-3';
+import { matrixLoader } from '../loaders/matrix.js?v=clock-square-4';
 
 export function loadMatrix() {
     return matrixLoader.load();
