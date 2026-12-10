@@ -157,17 +157,27 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 14px;
+      width: 44px;
+      height: 36px;
+      padding: 0;
       border: 1px solid rgba(0, 255, 0, 0.35);
       border-radius: var(--radius-sm);
       background: rgba(0, 12, 0, 0.55);
       color: rgba(0, 255, 0, 0.88);
-      font-family: inherit;
-      font-size: 1rem;
-      line-height: 1;
       text-decoration: none;
-      text-shadow: 0 0 8px rgba(0, 255, 0, 0.3);
       transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .garden-link svg {
+      display: block;
+      width: 18px;
+      height: 18px;
+      filter: drop-shadow(0 0 6px rgba(0, 255, 0, 0.3));
+    }
+
+    .garden-link:hover svg,
+    .garden-link:focus-visible svg {
+      filter: none;
     }
 
     .garden-link:hover,
@@ -264,7 +274,7 @@
       <canvas id="helix" role="img" aria-label="A horizontal spinning white double helix beneath the pyramid">A spinning double helix.</canvas>
     </div>
     <div class="garden-link-wrap">
-      <a class="garden-link" id="garden-link" href="../index.html" aria-label="Return to the garden" title="Return to the garden">↩</a>
+      <a class="garden-link" id="garden-link" href="../index.html" aria-label="Return to the garden" title="Return to the garden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></a>
       <span class="garden-link-sub" id="garden-link-sub" aria-live="polite"></span>
     </div>
   </main>
