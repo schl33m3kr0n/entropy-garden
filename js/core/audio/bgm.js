@@ -360,7 +360,25 @@ function prefetchAdjacentBgmBuffers(centerIndex = currentTrackIndex) {
     }
 }
 
-/** Wait for buffer then play(); retry on autoplay/block or load failure. */
+let autoplayUnlockBound = false;
+
+function armBgmAutoplayUnlock(generation) {
+    if (autoplayUnlockBound) return;
+    autoplayUnlockBound = true;
+    const unlock = () => {
+        autoplayUnlockBound = false;
+        window.removeEventListener('pointerdown', unlock, true);
+        window.removeEventListener('keydown', unlock, true);
+        window.removeEventListener('touchstart', unlock, true);
+        if (generation !== bgmPlayGeneration) return;
+        playCurrentBgmTrack();
+    };
+    window.addEventListener('pointerdown', unlock, { capture: true, once: true });
+    window.addEventListener('keydown', unlock, { capture: true, once: true });
+    window.addEventListener('touchstart', unlock, { capture: true, once: true });
+}
+
+/** Wait for buffer then play(); retry on load failure or arm first-gesture unlock on autoplay block. */
 function playBgmWhenReady(track, generation, retriesLeft = 4, trackIndex = currentTrackIndex) {
     if (generation !== bgmPlayGeneration) return;
 
@@ -379,8 +397,12 @@ function playBgmWhenReady(track, generation, retriesLeft = 4, trackIndex = curre
             if (generation !== bgmPlayGeneration) {
                 track.pause();
             }
-        }).catch(() => {
+        }).catch((err) => {
             if (generation !== bgmPlayGeneration) return;
+            if (err && err.name === 'NotAllowedError') {
+                armBgmAutoplayUnlock(generation);
+                return;
+            }
             if (retriesLeft <= 0) {
                 skipBrokenTrack();
                 return;

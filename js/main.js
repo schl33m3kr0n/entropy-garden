@@ -184,6 +184,9 @@ function beginGardenExperience({ skipLoader = false } = {}) {
         if (skipLoader) {
             const loader = document.getElementById('loader');
             if (loader) loader.style.display = 'none';
+            // Preload all sound effects and prime ambience immediately on exhibit return.
+            Object.values(sfx).forEach((sound) => warmSound(sound));
+            primeGardenBirdsAmbience();
         }
         canvas?.classList.remove('matrix-visible');
         setGardenHasStarted(true);
@@ -215,6 +218,8 @@ function beginGardenExperience({ skipLoader = false } = {}) {
         ]);
 
         if (skipLoader) {
+            lastTerminalLoggedTrackIndex = -1;
+            resetBgmToStart();
             Promise.race([
                 matrixBoot,
                 new Promise((resolve) => setTimeout(resolve, 600)),
@@ -234,8 +239,10 @@ function beginGardenExperience({ skipLoader = false } = {}) {
 
         requestAnimationFrame(() => {
             warmSound(sfx.boop);
-            lastTerminalLoggedTrackIndex = -1;
-            resetBgmToStart();
+            if (!skipLoader) {
+                lastTerminalLoggedTrackIndex = -1;
+                resetBgmToStart();
+            }
             if (!perf.isIOS && !document.body.classList.contains('ios-ui')) {
                 setTimeout(() => {
                     try {
@@ -280,6 +287,16 @@ if (window.__egSkipIntro) {
     }
     beginGardenExperience({ skipLoader: true });
 }
+
+// Resume BGM & warm SFX if the browser restores index.html from bfcache via Back button.
+window.addEventListener('pageshow', (event) => {
+    if (!event.persisted || !gardenHasStarted) return;
+    Object.values(sfx).forEach((sound) => warmSound(sound));
+    const track = getBgmTrack(currentTrackIndex);
+    if (track && track.paused) {
+        playCurrentBgmTrack();
+    }
+});
 
 // ==========================================
 // ENTROPY GARDEN - v24.0 ENGINE
