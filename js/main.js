@@ -275,19 +275,6 @@ function bindInitButton() {
 
 bindInitButton();
 
-if (window.__egSkipIntro) {
-    try {
-        const url = new URL(window.location.href);
-        if (url.searchParams.has('skip-intro')) {
-            url.searchParams.delete('skip-intro');
-            window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-        }
-    } catch {
-        /* ignore */
-    }
-    beginGardenExperience({ skipLoader: true });
-}
-
 // Resume BGM & warm SFX if the browser restores index.html from bfcache via Back button.
 window.addEventListener('pageshow', (event) => {
     if (!event.persisted || !gardenHasStarted) return;
@@ -2488,4 +2475,17 @@ if (document.readyState === 'complete') {
     init();
 } else {
     window.addEventListener('load', init);
+}
+
+if (window.__egSkipIntro) {
+    try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('skip-intro')) {
+            url.searchParams.delete('skip-intro');
+            window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        }
+    } catch {
+        /* ignore */
+    }
+    beginGardenExperience({ skipLoader: true });
 }
