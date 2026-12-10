@@ -239,6 +239,40 @@
       100% { opacity: 0; transform: translateX(-50%) scale(0.95); visibility: hidden; }
     }
 
+    .void-setting-btn {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      right: max(16px, env(safe-area-inset-right));
+      z-index: 5;
+      appearance: none;
+      border: 1px solid rgba(0, 255, 0, 0.28);
+      border-radius: var(--radius-sm);
+      background: rgba(0, 12, 0, 0.55);
+      color: rgba(0, 255, 0, 0.72);
+      font-family: inherit;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      cursor: pointer;
+      text-shadow: 0 0 8px rgba(0, 255, 0, 0.25);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .void-setting-btn:hover,
+    .void-setting-btn:focus-visible {
+      background: rgba(0, 255, 0, 0.16);
+      border-color: rgba(0, 255, 0, 0.75);
+      color: rgba(0, 255, 0, 0.96);
+      outline: none;
+    }
+
+    .void-setting-btn[aria-pressed="false"] {
+      color: rgba(255, 255, 255, 0.45);
+      border-color: rgba(255, 255, 255, 0.18);
+      text-shadow: none;
+    }
+
   </style>
 </head>
 <body>
@@ -253,6 +287,13 @@
   <div class="chrome chrome-bl" aria-hidden="true">
     <span class="dim">obs · live</span>
   </div>
+  <button
+    type="button"
+    id="void-gag-arc-btn"
+    class="void-setting-btn"
+    aria-pressed="true"
+    title="Sequence 'roses are red' and 'three tigers' from earliest to latest while keeping their timing random"
+  >gag arc: on</button>
   <canvas id="sigils" aria-hidden="true"></canvas>
   <main>
     <h1 id="void-comment" class="void-comment" aria-live="polite"></h1>
@@ -938,7 +979,7 @@
       "the void: you had a refreshing glass of water. three tigers",
       "the void: the three tigers have put out a cease and desist letter for our antagonistic rhetoric",
       "the void: you slighted your sugar momma. now you're here because you got mauled by three cougars",
-      "the void: you won at bingo. now you're here because you won bingo",
+      "the void: you won at bingo. now you're here because you won at bingo",
       "the void: we tried sending you an email about your expiration date. it must've gone to spam",
       "the void: we thought this would be a good time to bring up that no one cried at your funeral",
       "the void: your friend tried to turn you off and on again. now you're here",
@@ -1360,6 +1401,71 @@
     let voidWelcomeBag = [];
     let returnDenyBag = [];
 
+    const VOID_GAG_ARC_KEY = 'entropy-garden-void-gag-arc-v1';
+    const voidGagArcBtn = document.getElementById('void-gag-arc-btn');
+    let sequenceRecurringGags = (() => {
+      try {
+        const saved = localStorage.getItem(VOID_GAG_ARC_KEY);
+        return saved === null ? true : saved !== '0';
+      } catch {
+        return true;
+      }
+    })();
+
+    function recurringGagTrack(text) {
+      const low = String(text || '').toLowerCase();
+      if (low.includes('roses are red') || low.includes('red are the roses')) return 'roses';
+      if (low.includes('three tigers') || low.includes('three cougars')) return 'tigers';
+      return null;
+    }
+
+    function applyRecurringGagSequencing(bag) {
+      if (!sequenceRecurringGags) return bag;
+      // voidWelcomeBag.pop() draws from the end toward index 0, so earliest entries
+      // go into the highest slot indices (drawn first) while keeping their random slots.
+      for (const track of ['roses', 'tigers']) {
+        const slotIndices = [];
+        const items = [];
+        for (let i = 0; i < bag.length; i++) {
+          if (bag[i].kind === 'line' && bag[i].gagTrack === track) {
+            slotIndices.push(i);
+            items.push(bag[i]);
+          }
+        }
+        if (items.length < 2) continue;
+        items.sort((a, b) => a.order - b.order);
+        slotIndices.sort((a, b) => b - a);
+        for (let k = 0; k < slotIndices.length; k++) {
+          bag[slotIndices[k]] = items[k];
+        }
+      }
+      return bag;
+    }
+
+    function syncGagArcButton() {
+      if (!voidGagArcBtn) return;
+      voidGagArcBtn.setAttribute('aria-pressed', String(sequenceRecurringGags));
+      voidGagArcBtn.textContent = sequenceRecurringGags ? 'gag arc: on' : 'gag arc: off';
+    }
+
+    voidGagArcBtn?.addEventListener('click', () => {
+      sequenceRecurringGags = !sequenceRecurringGags;
+      try {
+        localStorage.setItem(VOID_GAG_ARC_KEY, sequenceRecurringGags ? '1' : '0');
+      } catch {
+        /* private mode */
+      }
+      syncGagArcButton();
+      if (voidWelcomeBag.length > 1) {
+        if (sequenceRecurringGags) {
+          applyRecurringGagSequencing(voidWelcomeBag);
+        } else {
+          voidWelcomeBag = shuffleVoidCopy(voidWelcomeBag);
+        }
+      }
+    });
+    syncGagArcButton();
+
     function shuffleVoidCopy(list) {
       const copy = [...list];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1379,16 +1485,22 @@
       }
       if (!voidWelcomeBag.length) {
         const choices = [
-          ...VOID_WELCOMES.map((text) => ({ kind: 'line', text })),
+          ...VOID_WELCOMES.map((text, order) => ({
+            kind: 'line',
+            text,
+            order,
+            gagTrack: recurringGagTrack(text),
+          })),
           ...VOID_WELCOME_SEQUENCES.map((lines) => ({ kind: 'seq', lines })),
         ];
         if (!choices.length) return '';
-        voidWelcomeBag = shuffleVoidCopy(choices);
+        voidWelcomeBag = applyRecurringGagSequencing(shuffleVoidCopy(choices));
         const top = voidWelcomeBag[voidWelcomeBag.length - 1];
         if (voidWelcomeBag.length > 1 && top.kind === 'line' && top.text === lastVoidComment) {
           const swapIdx = Math.floor(Math.random() * (voidWelcomeBag.length - 1));
           const lastIdx = voidWelcomeBag.length - 1;
           [voidWelcomeBag[swapIdx], voidWelcomeBag[lastIdx]] = [voidWelcomeBag[lastIdx], voidWelcomeBag[swapIdx]];
+          applyRecurringGagSequencing(voidWelcomeBag);
         }
       }
       const pick = voidWelcomeBag.pop();
