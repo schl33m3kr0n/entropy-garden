@@ -72,6 +72,29 @@
     }
     .void-comment.is-visible { opacity: 1; }
 
+    .void-milestone {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 4;
+      width: min(54vw, 440px);
+      max-width: calc(100vw - max(18px, env(safe-area-inset-right)) - max(18px, env(safe-area-inset-left)));
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 0 10px #000, 0 0 2px #000;
+      font-size: clamp(0.68rem, 2vw, 0.9rem);
+      line-height: 1.4;
+      text-align: right;
+      overflow-wrap: anywhere;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+    .void-milestone.is-visible { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .void-milestone { transition: none; }
+    }
+
     .void-clock {
       box-sizing: border-box;
       display: flex;
@@ -278,6 +301,7 @@
       <span class="garden-link-sub" id="garden-link-sub" aria-live="polite"></span>
     </div>
   </main>
+  <p id="void-milestone" class="void-milestone" role="status" aria-live="polite" aria-atomic="true"></p>
   <script src="../js/boot/trophies.js"></script>
   <script>
     const RETURN_DENY_RANDOM = [
@@ -1419,6 +1443,19 @@
     ];
     const voidEnteredAt = Date.now();
     let nextVoidMilestoneIdx = 0;
+    const voidMilestoneEl = document.getElementById('void-milestone');
+    let voidMilestoneTimer = 0;
+
+    function showVoidMilestone(text) {
+      if (!voidMilestoneEl) return;
+      globalThis.clearTimeout?.(voidMilestoneTimer);
+      voidMilestoneEl.textContent = text;
+      voidMilestoneEl.classList.add('is-visible');
+      voidMilestoneTimer = globalThis.setTimeout?.(() => {
+        voidMilestoneEl.classList.remove('is-visible');
+        voidMilestoneEl.textContent = '';
+      }, 14000) || 0;
+    }
 
     function awardVoidTrophy(trophyId) {
       if (typeof globalThis.unlockTrophy === 'function') {
@@ -1452,9 +1489,7 @@
       }
       if (!triggered) return;
 
-      activeWelcomeSequence = null;
-      globalThis.clearTimeout?.(voidCommentCycleTimer);
-      showVoidComment(triggered.text);
+      showVoidMilestone(triggered.text);
 
       if (triggered.trophy) {
         awardVoidTrophy(triggered.trophy);
@@ -1462,11 +1497,12 @@
 
       if (triggered.redirect) {
         voidCommentLocked = true;
+        activeWelcomeSequence = null;
+        globalThis.clearTimeout?.(voidCommentCycleTimer);
+        globalThis.clearTimeout?.(voidCommentTimer);
         globalThis.setTimeout?.(() => {
           window.location.href = triggered.redirect;
         }, 4500);
-      } else {
-        scheduleVoidComment(14000);
       }
     }
 
