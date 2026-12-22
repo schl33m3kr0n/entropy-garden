@@ -7,6 +7,12 @@ import { softenTtsPunctuation, toSpellophoneSsml } from '../core/tts-pause.js';
 const SPELL_MOD =
     'https://cdn.jsdelivr.net/npm/@spelling-creator/spellophone@0.2.1/+esm';
 const FADE_OUT_SEC = 0.07;
+// A short, diffuse hall tail rather than discrete, repeating echoes.
+// Keep the dry speech dominant so the Eye's comments stay intelligible.
+const REVERB_TAIL_SEC = 1.45;
+const REVERB_PREDELAY_SEC = 0.024;
+const REVERB_DRY = 0.82;
+const REVERB_WET = 0.28;
 /** Prefer American English — default espeak `en` is British RP. */
 const VOICE_CANDIDATES = [
     'en-us',
@@ -57,6 +63,8 @@ let audioCtx = null;
 let activeSource = null;
 /** @type {GainNode|null} */
 let activeGain = null;
+let activeEffectNodes = [];
+let reverbImpulse = null;
 
 const supported = typeof WebAssembly !== 'undefined'
     && typeof AudioContext !== 'undefined';
@@ -68,6 +76,47 @@ function getAudioCtx() {
     }
     if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     return audioCtx;
+}
+
+// Generate a small stereo impulse once, locally, with a darkening decay.
+function getReverbImpulse(ctx) {
+    if (reverbImpulse && reverbImpulse.sampleRate === ctx.sampleRate) return reverbImpulse;
+    const length = Math.ceil(REVERB_TAIL_SEC * ctx.sampleRate);
+    const preDelay = Math.round(REVERB_PREDELAY_SEC * ctx.sampleRate);
+    const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
+    const smoothing = 1 - Math.exp(-2 * Math.PI * 3200 / ctx.sampleRate);
+    for (let ch = 0; ch < impulse.numberOfChannels; ch += 1) {
+        const data = impulse.getChannelData(ch);
+        let filtered = 0;
+        for (let i = preDelay; i < length; i += 1) {
+            const progress = (i - preDelay) / (length - preDelay);
+            filtered += smoothing * (Math.random() * 2 - 1 - filtered);
+            data[i] = filtered * Math.pow(1 - progress, 2.8);
+        }
+    }
+    reverbImpulse = impulse;
+    return impulse;
+}
+
+function connectEyeReverb(ctx, input) {
+    const dry = ctx.createGain();
+    const wet = ctx.createGain();
+    const room = ctx.createConvolver();
+    room.buffer = getReverbImpulse(ctx);
+    dry.gain.value = REVERB_DRY;
+    wet.gain.value = REVERB_WET;
+    input.connect(dry);
+    dry.connect(ctx.destination);
+    input.connect(room);
+    room.connect(wet);
+    wet.connect(ctx.destination);
+    return [dry, room, wet];
+}
+
+function disconnectEffectNodes(nodes) {
+    for (const node of nodes) {
+        try { node.disconnect(); } catch { /* ignore */ }
+    }
 }
 
 async function ensureEspeak() {
@@ -123,8 +172,11 @@ function stopPlayback() {
     speakGeneration += 1;
     const src = activeSource;
     const gain = activeGain;
+    const effects = activeEffectNodes;
     activeSource = null;
     activeGain = null;
+    activeEffectNodes = [];
+    disconnectEffectNodes(effects);
     if (gain && audioCtx) {
         try {
             const t = audioCtx.currentTime;
@@ -167,17 +219,19 @@ function playSamples(samples, sampleRate, generation) {
         }
         const ctx = getAudioCtx();
         const float = toFloat32(samples);
-        const buffer = ctx.createBuffer(1, float.length, sampleRate);
+        // The silent suffix keeps the source alive while the room tail decays.
+        // Fade only the speech input, not the reverb output.
+        const buffer = ctx.createBuffer(1, float.length + Math.ceil(REVERB_TAIL_SEC * sampleRate), sampleRate);
         buffer.copyToChannel(float, 0);
 
         const source = ctx.createBufferSource();
         const gain = ctx.createGain();
         source.buffer = buffer;
         source.connect(gain);
-        gain.connect(ctx.destination);
+        const effects = connectEyeReverb(ctx, gain);
 
         const now = ctx.currentTime;
-        const dur = buffer.duration;
+        const dur = float.length / sampleRate;
         const fade = Math.min(FADE_OUT_SEC, Math.max(0.02, dur * 0.12));
         gain.gain.setValueAtTime(1, now);
         if (dur > fade + 0.02) {
@@ -189,6 +243,7 @@ function playSamples(samples, sampleRate, generation) {
 
         activeSource = source;
         activeGain = gain;
+        activeEffectNodes = effects;
         playerState = 'speaking';
         syncButton();
 
@@ -196,7 +251,9 @@ function playSamples(samples, sampleRate, generation) {
             if (activeSource === source) {
                 activeSource = null;
                 activeGain = null;
+                activeEffectNodes = [];
             }
+            disconnectEffectNodes(effects);
             try { source.disconnect(); } catch { /* ignore */ }
             try { gain.disconnect(); } catch { /* ignore */ }
             resolve();
@@ -206,8 +263,8 @@ function playSamples(samples, sampleRate, generation) {
         try {
             source.start(now);
         } catch (err) {
-            finish();
             reject(err);
+            finish();
         }
     });
 }
