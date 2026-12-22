@@ -73,15 +73,20 @@
     .void-comment.is-visible { opacity: 1; }
 
     .void-clock {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 4;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      align-items: flex-end;
+      justify-content: flex-end;
       gap: 4px;
-      margin: 0 auto 12px;
-      width: min(94vw, 640px);
-      min-height: clamp(2.1rem, 5.5vw, 2.8rem);
+      margin: 0;
+      width: min(54vw, 440px);
+      max-width: calc(100vw - max(18px, env(safe-area-inset-right)) - max(18px, env(safe-area-inset-left)));
+      pointer-events: none;
       transition: opacity 0.35s ease;
     }
     .void-clock.is-jumping { opacity: 0.28; }
@@ -96,7 +101,7 @@
       max-width: 100%;
       word-break: break-word;
       overflow-wrap: anywhere;
-      text-align: center;
+      text-align: right;
     }
     .void-clock-face.is-extreme {
       color: rgba(220, 255, 220, 0.9);
@@ -118,7 +123,7 @@
       line-height: 1.4;
       word-break: break-word;
       overflow-wrap: anywhere;
-      text-align: center;
+      text-align: right;
       white-space: normal;
     }
 
@@ -130,6 +135,11 @@
       width: 100%;
       text-align: center;
       padding: 56px 20px 72px;
+    }
+
+    /* Leave room for multi-line clock captions on narrow screens. */
+    @media (max-width: 600px) {
+      main { padding-bottom: max(100px, calc(82px + env(safe-area-inset-bottom))); }
     }
 
     .sculptures {
@@ -265,10 +275,6 @@
   <canvas id="sigils" aria-hidden="true"></canvas>
   <main>
     <h1 id="void-comment" class="void-comment" aria-live="polite"></h1>
-    <div class="void-clock" id="void-clock" aria-live="polite">
-      <span class="void-clock-face" id="void-clock-face">Tue · Nov 4 · 2025</span>
-      <span class="void-clock-date" id="void-clock-date">· just a Tuesday ·</span>
-    </div>
     <div class="sculptures">
       <canvas id="pyramid" role="img" aria-label="A rotating black pyramid in three slightly separated tiers making random quarter turns with white edges and an eye icon on the capstone">A rotating three-tier pyramid with white edges.</canvas>
       <canvas id="helix" role="img" aria-label="A horizontal spinning white double helix beneath the pyramid">A spinning double helix.</canvas>
@@ -278,6 +284,10 @@
       <span class="garden-link-sub" id="garden-link-sub" aria-live="polite"></span>
     </div>
   </main>
+  <div class="void-clock" id="void-clock" aria-live="polite">
+    <span class="void-clock-face" id="void-clock-face">Tue · Nov 4 · 2025</span>
+    <span class="void-clock-date" id="void-clock-date">· just a Tuesday ·</span>
+  </div>
   <script src="../js/boot/trophies.js"></script>
   <script>
     const RETURN_DENY_RANDOM = [
