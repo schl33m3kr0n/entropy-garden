@@ -72,21 +72,39 @@
     }
     .void-comment.is-visible { opacity: 1; }
 
-    .void-clock {
+    .void-milestone {
       position: fixed;
       right: max(18px, env(safe-area-inset-right));
       bottom: max(16px, env(safe-area-inset-bottom));
       z-index: 4;
+      width: min(54vw, 440px);
+      max-width: calc(100vw - max(18px, env(safe-area-inset-right)) - max(18px, env(safe-area-inset-left)));
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 0 10px #000, 0 0 2px #000;
+      font-size: clamp(0.68rem, 2vw, 0.9rem);
+      line-height: 1.4;
+      text-align: right;
+      overflow-wrap: anywhere;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+    .void-milestone.is-visible { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .void-milestone { transition: none; }
+    }
+
+    .void-clock {
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: center;
       gap: 4px;
-      margin: 0;
-      width: min(54vw, 440px);
-      max-width: calc(100vw - max(18px, env(safe-area-inset-right)) - max(18px, env(safe-area-inset-left)));
-      pointer-events: none;
+      margin: 0 auto 12px;
+      width: min(94vw, 640px);
+      min-height: clamp(2.1rem, 5.5vw, 2.8rem);
       transition: opacity 0.35s ease;
     }
     .void-clock.is-jumping { opacity: 0.28; }
@@ -101,7 +119,7 @@
       max-width: 100%;
       word-break: break-word;
       overflow-wrap: anywhere;
-      text-align: right;
+      text-align: center;
     }
     .void-clock-face.is-extreme {
       color: rgba(220, 255, 220, 0.9);
@@ -123,7 +141,7 @@
       line-height: 1.4;
       word-break: break-word;
       overflow-wrap: anywhere;
-      text-align: right;
+      text-align: center;
       white-space: normal;
     }
 
@@ -135,11 +153,6 @@
       width: 100%;
       text-align: center;
       padding: 56px 20px 72px;
-    }
-
-    /* Leave room for multi-line clock captions on narrow screens. */
-    @media (max-width: 600px) {
-      main { padding-bottom: max(100px, calc(82px + env(safe-area-inset-bottom))); }
     }
 
     .sculptures {
@@ -275,6 +288,10 @@
   <canvas id="sigils" aria-hidden="true"></canvas>
   <main>
     <h1 id="void-comment" class="void-comment" aria-live="polite"></h1>
+    <div class="void-clock" id="void-clock" aria-live="polite">
+      <span class="void-clock-face" id="void-clock-face">Tue · Nov 4 · 2025</span>
+      <span class="void-clock-date" id="void-clock-date">· just a Tuesday ·</span>
+    </div>
     <div class="sculptures">
       <canvas id="pyramid" role="img" aria-label="A rotating black pyramid in three slightly separated tiers making random quarter turns with white edges and an eye icon on the capstone">A rotating three-tier pyramid with white edges.</canvas>
       <canvas id="helix" role="img" aria-label="A horizontal spinning white double helix beneath the pyramid">A spinning double helix.</canvas>
@@ -284,10 +301,7 @@
       <span class="garden-link-sub" id="garden-link-sub" aria-live="polite"></span>
     </div>
   </main>
-  <div class="void-clock" id="void-clock" aria-live="polite">
-    <span class="void-clock-face" id="void-clock-face">Tue · Nov 4 · 2025</span>
-    <span class="void-clock-date" id="void-clock-date">· just a Tuesday ·</span>
-  </div>
+  <p id="void-milestone" class="void-milestone" role="status" aria-live="polite" aria-atomic="true"></p>
   <script src="../js/boot/trophies.js"></script>
   <script>
     const RETURN_DENY_RANDOM = [
@@ -1429,6 +1443,19 @@
     ];
     const voidEnteredAt = Date.now();
     let nextVoidMilestoneIdx = 0;
+    const voidMilestoneEl = document.getElementById('void-milestone');
+    let voidMilestoneTimer = 0;
+
+    function showVoidMilestone(text) {
+      if (!voidMilestoneEl) return;
+      globalThis.clearTimeout?.(voidMilestoneTimer);
+      voidMilestoneEl.textContent = text;
+      voidMilestoneEl.classList.add('is-visible');
+      voidMilestoneTimer = globalThis.setTimeout?.(() => {
+        voidMilestoneEl.classList.remove('is-visible');
+        voidMilestoneEl.textContent = '';
+      }, 14000) || 0;
+    }
 
     function awardVoidTrophy(trophyId) {
       if (typeof globalThis.unlockTrophy === 'function') {
@@ -1462,9 +1489,7 @@
       }
       if (!triggered) return;
 
-      activeWelcomeSequence = null;
-      globalThis.clearTimeout?.(voidCommentCycleTimer);
-      showVoidComment(triggered.text);
+      showVoidMilestone(triggered.text);
 
       if (triggered.trophy) {
         awardVoidTrophy(triggered.trophy);
@@ -1472,11 +1497,12 @@
 
       if (triggered.redirect) {
         voidCommentLocked = true;
+        activeWelcomeSequence = null;
+        globalThis.clearTimeout?.(voidCommentCycleTimer);
+        globalThis.clearTimeout?.(voidCommentTimer);
         globalThis.setTimeout?.(() => {
           window.location.href = triggered.redirect;
         }, 4500);
-      } else {
-        scheduleVoidComment(14000);
       }
     }
 
