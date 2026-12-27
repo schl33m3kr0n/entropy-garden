@@ -8,7 +8,7 @@ order: 10
 genesis
 
 a flood of flame
-the earth inspired
+the Earth inspired
 and spewed forth
 an infernal river
 out of order

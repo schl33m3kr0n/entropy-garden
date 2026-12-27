@@ -17,7 +17,7 @@ this land of perdition where the demons yet loom,
 a lone soul moribund, a revelation's postscript
 his voice a tone high strung, he deciphers the crypt
 
-it yields forbidden fruit, a staff of mercury,
+it yields forbidden fruit, a staff of Mercury,
 hidden under dry soot, in lands of perjury,
 his frail corpus transmutes, from gold to arsenic,
 the story now concludes, with fate's hands choleric,

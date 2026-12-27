@@ -8,7 +8,7 @@ order: 1
 daily affirmations
 
 i am deserving of the 30% discounts at the vasectomy clinic
-i am worthy of free costco samples even if the victim is my stomach
+i am worthy of free Costco samples even if the victim is my stomach
 i can do anything I want apart from what the manager meant by “sir please”
 these horns tentacles and talons into the world of life I release
 
@@ -17,12 +17,12 @@ i am everyone’s ally as long as our paths aren’t too grating
 i am a flower and unfortunately the bees know it too well
 my body is a temple so who keeps putting graffiti in my well?
 
-i have a choice in my life and god is having second thoughts
+i have a choice in my life and God is having second thoughts
 i am restrained and disciplined—gifts my dominatrix brought
 what doesn’t kill me makes me stronger but there were lots of close calls
 i cultivate my own garden but only when the police car stalls
 
-the sky is the definitive limit just ask icarus
+the sky is the definitive limit just ask Icarus
 today is a new day with inertia most vigorous
 practice makes perfect unless perfection was the symptom
 i focus on the good things in life especially if they’re buxom

@@ -1,11 +1,11 @@
 ---
 id: vertigo-in-c-major
-title: vertigo in c major
+title: vertigo in C major
 tone: safe
 order: 1
 ---
 
-vertigo in c major
+vertigo in C major
 
 where does the world stop and i begin
 is the mundane baseline worth more than outlandish promises
@@ -17,6 +17,6 @@ no transcendence just transit
 no wisdom just wise guys  
 no myth just misunderstanding
 
-god sees all but still looks away
+God sees all but still looks away
 to every modicum of singularity
 infinite iteration emanates

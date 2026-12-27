@@ -9,7 +9,7 @@ descent
 
 open your eyes 
 see through the veil
-return earth to eden
+return Earth to Eden
 the prime thread woven beneath our understanding
 forever drifting into one from none and from none to one
 how can echoes of ourselves sleep & eat while light dances

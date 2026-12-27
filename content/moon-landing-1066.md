@@ -9,4 +9,4 @@ tags:
   - embroidery
 ---
 
-William the Conqueror launches a catapult-assisted rocket to the moon. The Bayeux Tapestry records the first footstep in silk thread.
+William the Conqueror launches a catapult-assisted rocket to the Moon. The Bayeux Tapestry records the first footstep in silk thread.

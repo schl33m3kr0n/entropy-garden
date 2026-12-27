@@ -23,7 +23,7 @@ when you can barely afford to pay rent
 and weigh the pros and cons of living in a tent
 
 see how far we’ve come in making progress
-as we bet fortunes on a loaded congress
+as we bet fortunes on a loaded Congress
 that implore us still to trust in the process
 while the machine rusts expecting us to acquiesce
 
@@ -44,7 +44,7 @@ who are given audience by the highest of seats
 
 when private interests intersect with civic duty
 what does it mean when the end of an office is more booty?
-god forbid someone exist and at the same time be fruity
+God forbid someone exist and at the same time be fruity
 “not in front of the kids” they say while leaders hide their cruelty
 
 when the law puts some people at an advantage

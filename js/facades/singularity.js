@@ -14,7 +14,7 @@ const FALLBACK_POEM = `descent
 
 open your eyes
 see through the veil
-return earth to eden
+return Earth to Eden
 the prime thread woven beneath our understanding`;
 
 /** Last-resort overlay if the singularity module fails to import. */

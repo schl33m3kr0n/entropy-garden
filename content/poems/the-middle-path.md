@@ -11,7 +11,7 @@ between two doorways
 the seeker peeks through lenses
 forever watching
 
-heaven & earth afflicted with the poison of personal reflection
+heaven & Earth afflicted with the poison of personal reflection
 bound to corporeal chains never transcending to manifolds ethereal
 unoccasioned by mercy or wrath our sentinel might as well leave his post
 

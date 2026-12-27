@@ -123,7 +123,7 @@ const PONG_COMMENT_LEFT_RUN = [
 
 const PONG_COMMENT_RIGHT_RUN = [
     'right runs the simulation now.',
-    'left paddle filing a complaint with god.',
+    'left paddle filing a complaint with God.',
     'a massacre, if we\'re being honest.',
 ];
 

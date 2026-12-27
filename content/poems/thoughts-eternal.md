@@ -44,7 +44,7 @@ is a mind that rues the loss
 
 the chimera of a thousand forces
 a hydra of many faces
-a cerberus of a thousand corpses
+a Cerberus of a thousand corpses
 a trinity in many places
 
 the water in which we swim

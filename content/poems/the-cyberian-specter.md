@@ -7,14 +7,14 @@ order: 25
 
 the cyberian specter
 
-the bricks we build for babylon
+the bricks we build for Babylon
 bespoke in leafless birches
-what we offer to the amazon
+what we offer to the Amazon
 hides in heedless lurches
 
 data the new scripture of the aeon
 trading rosaries for digital service
-seeking out a new eden beyond
+seeking out a new Eden beyond
 while the machine sifts and searches
 
 i fell into the sky and the ground dissolved

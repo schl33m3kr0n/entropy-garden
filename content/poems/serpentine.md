@@ -24,5 +24,5 @@ and yet rays of past never vanquish
 
 sounds of sand and drums in refrain
 uncovering postulates unquestioned
-eden or expansion still can’t explain
+Eden or expansion still can’t explain
 the inner cries we hail in perplexion

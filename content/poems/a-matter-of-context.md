@@ -9,7 +9,7 @@ a matter of context
 
 a memory remembered persists through the cosmos
 a dream forgotten ripples into one's awakening
-a puzzle that resists the solutions only god knows
+a puzzle that resists the solutions only God knows
 some stories are best left without an ending
 
 concealed are these frayed synapses
@@ -32,7 +32,7 @@ underlying an interweaving lattice of the surreal
 whose patterns give rise to a complex musicality
 that bends intuition on the nature of what’s truly real
 
-the grand expanse modeled in mandelbrots and fibonaccis
+the grand expanse modeled in Mandelbrots and Fibonaccis
 patterns sheer that they melt the brain like liquid gold
 so ingrained is our fascination and perplexities
 that spirits high started communicating in italics and bold
@@ -47,7 +47,7 @@ can lay claim and name before time immemorial
 the flash of insight that dissolves into oblivion
 its traces of first light more ancient than vermillion
 
-as we survey the sun from core to corona
+as we survey the Sun from core to corona
 we have yet to pinpoint one single persona
 of the life sustaining iota in the sky
 so too can something so bright also lie

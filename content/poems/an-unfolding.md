@@ -32,7 +32,7 @@ yet the eye yearns for yeses
 yellowed is the yarn of yore
 Yahweh yells no ingresses
 
-zen or zeal zipped and zeroed
-a zephyr among zoloft zealots
+Zen or zeal zipped and zeroed
+a zephyr among Zoloft zealots
 ziggurats and Zion’s zipcode
 a zigzag of rezoned secrets

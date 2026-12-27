@@ -12,7 +12,7 @@ the compensation for sowing confusion
 spread pretty words of propaganda
 to make delusions of conclusions
 
-10 codes and mirandas
+10 codes and Mirandas
 will leave you with plenty contusions
 accusations of collusion
 this blood resists all ablutions
