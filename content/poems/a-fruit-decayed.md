@@ -7,9 +7,9 @@ order: 14
 
 a fruit decayed
 
-multihyphenates hiked to the heights of hyperion
+multihyphenates hiked to the heights of Hyperion
 witness to revolutions and rising nations
-only to be drawn into the maws of babylon 
+only to be drawn into the maws of Babylon 
 their gifts used for profit and alienation
 
 an entropy most potent it brought tears to the demiurge
@@ -37,7 +37,7 @@ chained to the ball of the bastion that speaks dollars and pounds
 the system a machination of mutated replication 
 relaying in perpetual motion the four same old sounds
 
-earth's remains from an age forgotten 
+Earth's remains from an age forgotten 
 reduced to plastic bags 
 that carry plastic forks plastic cups
 that feed us microplastics for our plastic bodies

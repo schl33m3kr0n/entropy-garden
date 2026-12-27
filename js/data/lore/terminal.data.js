@@ -59,7 +59,7 @@
         "> Casting inconvenient spells upon mine enemies...",
         "> Calculating the square root of jazz hands [output swings when it should sway]...",
         "> Sequencing astral frequencies to the material plane [the math is terrifying]...",
-        "> Deciphering the morse code from the mice hiding neath my chamber door [the day of reckoning is near]...",
+        "> Deciphering the Morse code from the mice hiding neath my chamber door [the day of reckoning is near]...",
         "> Folding laundry and putting them in the D R A W E R S...",
         "> Gerrymandering Skyrim in Boethiah's favor...",
         "> Composing a strongly worded letter to the pigeon that pooped on my car...",

@@ -5,7 +5,7 @@ import { initDiscoBallSpin } from '../disco-ball-spin.js';
 import { initDashboard } from "./dashboard.js";
 import { loadAlternateHistoryArticles } from '../data/alternate-history.data.js';
 import { resolveAlternateHistoryArticles } from '../alternate-history-search.js';
-import { describeMrDiscoTopic, pickMrDiscoTopics } from '../data/mr-disco-topics.data.js';
+import { describeMrDiscoTopic, formatMrDiscoTopic, pickMrDiscoTopics } from '../data/mr-disco-topics.data.js';
 import { playSound, sfx } from '../core/audio/sfx.js';
 
 const ALT_HISTORY_SEEN_KEY = 'entropy-garden-alt-history-seen-v1';
@@ -242,7 +242,7 @@ async function setup() {
             const blurb = describeMrDiscoTopic(tag);
             return `
                 <button type="button" class="alt-history-topic" data-topic="${escapeHtml(tag)}">
-                    <span class="alt-history-topic-name">${escapeHtml(tag)}</span>
+                    <span class="alt-history-topic-name">${escapeHtml(formatMrDiscoTopic(tag))}</span>
                     <span class="alt-history-topic-blurb">${escapeHtml(blurb)}</span>
                 </button>
             `;

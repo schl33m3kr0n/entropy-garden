@@ -14,7 +14,7 @@ it's a code red when i go number 2
 no good sir i don't have the flu
 just a bad case of doo doo on you.
 
-i poopy poop until i scoop out my fruit loops
+i poopy poop until i scoop out my Fruit Loops
 i poopy poop like i'm ballin' shooting hoops 
 i need a couple loofahs to clean up all my poop
 skibidi bipidi poopy poop poop.

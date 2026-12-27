@@ -9,7 +9,7 @@ finding north
 
 the numeral of the bellowing beast below
 the tetragram of the one almighty above
-the river east of the garden of eden flows
+the river east of the Garden of Eden flows
 west to the remainder of what is and once was
 
 a geometry tempered by endless fire
@@ -20,7 +20,7 @@ it can collapse with a sweep of the foot
 the solitary simplicity of the one called unity
 the universe collapsed to a single identity
 the creative impulse of converting none to one
-treating as the same the moon, earth, and sun
+treating as the same the Moon, Earth, and Sun
 
 the all or none, the double edge of duality
 the source of opposition and polarity
@@ -42,15 +42,15 @@ making sense of multiple sensations
 ask for the sight of the soothsayers
 they’ll ask if it will change the destination
 
-where the leviathan meets the behemoth
+where the Leviathan meets the Behemoth
 casting shadows over land or water
 where the seraphim sit at the zenith
 in their vision the lamb before the slaughter
 
 the sclera of the sequential sky cerulean
-the sun, the ever so radiant iris
-an eternal witness to matters vitruvian
-until the heart is weighed before osiris
+the Sun, the ever so radiant iris
+an eternal witness to matters Vitruvian
+until the heart is weighed before Osiris
 
 as we orient around providence
 and his litany of covenants,

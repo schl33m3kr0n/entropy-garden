@@ -19,12 +19,12 @@ an unsteady alliance between the high sky and low sea
 
 under these tree leaves sit rusted eaves
 droppings of enrichment into soils resplendent
-god dips his tea leaves and relieves
+God dips his tea leaves and relieves
 he prefers his heaven and earth independent
 
 the circle of crowns seeded in folly
 consumed by the iron will to divest
-from the potomac to the woods of holly
+from the Potomac to the woods of holly
 they’d truly become one of the best
 
 if an atom bomb were to strike

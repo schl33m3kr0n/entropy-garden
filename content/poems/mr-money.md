@@ -1,19 +1,19 @@
 ---
 id: mr-money
-title: mr money
+title: Mr Money
 tone: safe
 order: 33
 ---
 
-mr money
+Mr Money
 
 while 1 in 3 people are stuck living paycheck to paycheck
-mr money owns a pool, a maybach, and a mansion with 8 beds
+Mr Money owns a pool, a Maybach, and a mansion with 8 beds
 you have bounced payments and second hand raiments
 he just spent a whole deposit on some customized marble pavement
 
 you’re stuck living your life in the cage of the wage slave
-he has two bengal tigers that he calls “rage” and “brave”
+he has two Bengal tigers that he calls “Rage” and “Brave”
 you live in a food desert and look over twice your age
 he has an onsite chef, a chauffeur, and a lifted face
 
@@ -29,7 +29,7 @@ his dad said that to avoid paying higher amounts
 
 you work overtime on top of 2 more jobs
 he worries about which speedster takes which keyfob
-you pray to god for a way to escape the rat race
+you pray to God for a way to escape the rat race
 he asks if his attorney on retainer is the right race
 
 you play it safe to avoid high medical bills
@@ -43,13 +43,13 @@ you have your heart set on the perfect girl
 he looks at her and says “let’s give it a whirl”
 
 you can’t afford to dress casual or fail a drug test
-he wears polo while snorting coke off a woman’s chest
+he wears Polo while snorting coke off a woman’s chest
 you wonder if you’ll ever have to take from your 401k
 he makes the same amount and then some in less than a day
 
 you dream of owning a matte-finish convertible
 he owns cars that can go sideways and vertical
-you spend your life keeping up with the joneses
+you spend your life keeping up with the Joneses
 he uses a map of his house to find where his phone is
 
 you wear clothes that cost less than a dime a dozen

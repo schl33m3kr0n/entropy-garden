@@ -19,7 +19,7 @@ what is resolution to the death row convict?
 
 what is reason to the professor?
 what is reason to the proselytizer?
-what is revelation to the baptist?
+what is revelation to the Baptist?
 what is religion to the atheist?
 
 what is resignation to the tired worker?
