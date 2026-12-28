@@ -158,6 +158,12 @@ body:not(.ios-ui) #panopticon-eye {
     pointer-events: none;
 }
 
+.panopticon-tooltip-profile {
+    display: block;
+    margin-top: 0.4rem;
+    text-align: left;
+}
+
 body.corrupted .panopticon-tooltip {
     color: var(--alert-red);
     border-color: var(--alert-red);
