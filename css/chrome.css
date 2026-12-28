@@ -160,7 +160,6 @@ body:not(.ios-ui) #panopticon-eye {
 
 .panopticon-tooltip-profile {
     display: block;
-    margin-top: 0.4rem;
     text-align: left;
 }
 
