@@ -1378,8 +1378,38 @@ function setPanopticonCursor(clientX, clientY) {
     panopticonTargetY = (dy / len) * maxGaze * influence;
 }
 
+const panopticonTooltipEl = panopticonEl?.querySelector('.panopticon-tooltip');
+
+function hidePanopticonTooltip() {
+    if (panopticonTooltipEl) panopticonTooltipEl.hidden = true;
+}
+
+function updatePanopticonTooltip(clientX, clientY) {
+    if (!panopticonTooltipEl || !panopticonInnerEl) return;
+    if (!canShowPanopticonComment() || panopticonEl.classList.contains('pong-active')) {
+        hidePanopticonTooltip();
+        return;
+    }
+    // The Eye intentionally has pointer-events:none. Hit-test its visible
+    // almond instead of making an invisible box intercept clicks or touches.
+    const rect = panopticonInnerEl.getBoundingClientRect();
+    if (!rect.width || !rect.height) {
+        hidePanopticonTooltip();
+        return;
+    }
+    const x = (clientX - rect.left - rect.width / 2) / (rect.width * 0.42);
+    const y = (clientY - rect.top - rect.height / 2) / (rect.height * 0.29);
+    panopticonTooltipEl.hidden = x * x + y * y > 1;
+}
+
 if (panopticonEl) {
-    window.addEventListener('mousemove', (e) => setPanopticonCursor(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => {
+        setPanopticonCursor(e.clientX, e.clientY);
+        updatePanopticonTooltip(e.clientX, e.clientY);
+    });
+    document.addEventListener('mouseleave', hidePanopticonTooltip);
+    window.addEventListener('blur', hidePanopticonTooltip);
+    document.addEventListener('visibilitychange', hidePanopticonTooltip);
     const onTouchGaze = (e) => {
         const t = e.touches?.[0];
         if (t) setPanopticonCursor(t.clientX, t.clientY);
