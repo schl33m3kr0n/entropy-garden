@@ -135,6 +135,46 @@ body:not(.ios-ui) #panopticon-eye {
     filter: none;
 }
 
+/* Hover caption stays pointer-transparent like the Eye itself. */
+.panopticon-tooltip {
+    position: absolute;
+    bottom: calc(100% - 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    max-width: calc(100vw - 24px);
+    width: max-content;
+    padding: 5px 8px;
+    box-sizing: border-box;
+    border: 1px solid var(--neon-green);
+    border-radius: var(--radius-sm, 4px);
+    background: #000;
+    color: var(--neon-green);
+    font-family: var(--main-font);
+    font-size: 0.72rem;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-align: center;
+    pointer-events: none;
+}
+
+body.corrupted .panopticon-tooltip {
+    color: var(--alert-red);
+    border-color: var(--alert-red);
+}
+
+.panopticon-tooltip[hidden],
+#panopticon-eye:not(.visible) .panopticon-tooltip,
+#panopticon-eye.pong-active .panopticon-tooltip,
+body.pong-playing .panopticon-tooltip,
+body.singularity-active .panopticon-tooltip {
+    display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .panopticon-tooltip { display: none; }
+}
+
 .panopticon-inner {
     width: 100%;
     height: 100%;
