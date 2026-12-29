@@ -11,6 +11,34 @@
     transition: opacity 2.5s ease-out;
 }
 
+/* Static edge shading above the background canvas, below the Eye and UI. */
+#garden-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    display: none;
+    background: radial-gradient(
+        ellipse farthest-side at center,
+        transparent 42%,
+        rgba(0, 0, 0, 0.16) 72%,
+        rgba(0, 0, 0, 0.55) 100%,
+        rgba(0, 0, 0, 0.76) 142%
+    );
+}
+
+body.garden-ready #garden-vignette {
+    display: block;
+}
+
+/* Keep the full canvas readable during games and special transitions. */
+body.cipher-active #garden-vignette,
+body.pong-playing #garden-vignette,
+body.ios-pong-playing #garden-vignette,
+body.singularity-active #garden-vignette {
+    display: none;
+}
+
 body.cipher-active #grid-canvas {
     pointer-events: auto;
     cursor: ns-resize;
