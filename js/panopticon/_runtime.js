@@ -1378,10 +1378,13 @@ function setPanopticonCursor(clientX, clientY) {
     panopticonTargetY = (dy / len) * maxGaze * influence;
 }
 
-const panopticonTooltipEl = panopticonEl?.querySelector('.panopticon-tooltip');
+const panopticonTooltipEl = panopticonEl?.querySelector('.panopticon-tooltip:not(.panopticon-coffee-tooltip)');
+const panopticonCoffeeTooltipEl = panopticonEl?.querySelector('.panopticon-coffee-tooltip');
+const panopticonCoffeeIconEl = panopticonEl?.querySelector('.panopticon-coffee-icon');
 
 function hidePanopticonTooltip() {
     if (panopticonTooltipEl) panopticonTooltipEl.hidden = true;
+    if (panopticonCoffeeTooltipEl) panopticonCoffeeTooltipEl.hidden = true;
 }
 
 function updatePanopticonTooltip(clientX, clientY) {
@@ -1390,6 +1393,23 @@ function updatePanopticonTooltip(clientX, clientY) {
         hidePanopticonTooltip();
         return;
     }
+
+    // The cup is painted above the inner Eye; let its tooltip win in overlaps.
+    // Like the Eye, it is pointer-transparent, so hit-test without adding a target.
+    let overCoffee = false;
+    if (panopticonCoffeeTooltipEl && panopticonCoffeeIconEl
+        && panopticonEl.classList.contains('panopticon-coffee-time')) {
+        const cup = panopticonCoffeeIconEl.getBoundingClientRect();
+        overCoffee = cup.width > 0 && cup.height > 0
+            && clientX >= cup.left && clientX <= cup.right
+            && clientY >= cup.top && clientY <= cup.bottom;
+    }
+    if (panopticonCoffeeTooltipEl) panopticonCoffeeTooltipEl.hidden = !overCoffee;
+    if (overCoffee) {
+        panopticonTooltipEl.hidden = true;
+        return;
+    }
+
     // The Eye intentionally has pointer-events:none. Hit-test its visible
     // almond instead of making an invisible box intercept clicks or touches.
     const rect = panopticonInnerEl.getBoundingClientRect();
@@ -1657,10 +1677,9 @@ function schedulePanopticonCoffeeSync() {
 }
 
 export function syncPanopticonMorningCoffee() {
-    panopticonEl?.classList.toggle(
-        'panopticon-coffee-time',
-        isPanopticonMorningCoffeeTime(),
-    );
+    const coffeeTime = isPanopticonMorningCoffeeTime();
+    panopticonEl?.classList.toggle('panopticon-coffee-time', coffeeTime);
+    if (!coffeeTime && panopticonCoffeeTooltipEl) panopticonCoffeeTooltipEl.hidden = true;
 }
 
 /**

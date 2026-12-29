@@ -186,6 +186,14 @@ body:not(.ios-ui) #panopticon-eye {
     pointer-events: none;
 }
 
+.panopticon-coffee-tooltip {
+    max-width: min(360px, calc(100vw - 24px));
+}
+
+#panopticon-eye:not(.panopticon-coffee-time) .panopticon-coffee-tooltip {
+    display: none;
+}
+
 .panopticon-tooltip-profile {
     display: block;
     text-align: left;
