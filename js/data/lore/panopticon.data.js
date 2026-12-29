@@ -1199,6 +1199,7 @@
             "welcome to the garden: we stole your sock... y'know, that sock",
             "welcome to the garden: \"what would the shareholders do?\"",
             "welcome to the garden: we're still figuring out what to do with the compression chamber",
+            "welcome to the garden: where Patrick had to be stupid at around 4",
         ],
         gritty: [
             "you clicked initialize. try doing that more IRL",
