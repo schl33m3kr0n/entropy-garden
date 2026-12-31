@@ -322,13 +322,15 @@ const EYE_PRONUNCIATIONS = [
     [/\bharambe\b/gi, 'ha rahm bay'],
     [/\brn\b/gi, 'right now'],
     [/\bngl\b/gi, 'not gonna lie'],
+    [/\blmao\b/gi, 'ell em eh oh'],
     [/\bminikits\b/gi, 'mih nee kihts'],
     [/\bminikit\b/gi, 'mih nee kiht'],
     [/★★★★☆/g, 'four out of five stars'],
     [/\b20\/20\b/g, 'twenty twenty'],
-    // Long A / long O chant (not letter-names; 'aye' reads as 'eye' in espeak, 'ey' reads as long A)
-    [/\bay,\s*oh,\s*ay,\s*oh,\s*ay,\s*oh,\s*ay,\s*oh\b/gi, 'ey, owe, ey, owe, ey, owe, ey, owe'],
-    [/\baye\b/gi, 'ey'],
+    // Long A / long O ('eh' is explicit eI in espeak-ng en_list; 'ay'/'aye' default to 'eye')
+    [/\bay\s*,\s*oh\b/gi, 'eh, oh'],
+    [/\bay\s+oh\b/gi, 'eh oh'],
+    [/\baye\b/gi, 'eh'],
     [/\bpanopticon\b/gi, 'pan op tih con'],
     [/\bfrutiger\s+aero\b/gi, 'froo tih gur air oh'],
     [/\bfrutiger\b/gi, 'froo tih gur'],
